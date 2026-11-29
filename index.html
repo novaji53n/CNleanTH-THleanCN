@@ -20,6 +20,8 @@
     body.mobile-view #header-title { font-size: 1rem; line-height: 1.25; }
     body.mobile-view #header-desc { display: none; }
     body.mobile-view nav { justify-content: flex-start; flex-wrap: nowrap; padding: 6px 10px; gap: 6px; }
+    body.mobile-view nav .tab-btn:not(#tab-jump) { display: none; }
+    body.mobile-view #tab-jump { flex: 1; max-width: none; }
     body.mobile-view .tab-btn { padding: 6px 11px; font-size: 12px; white-space: nowrap; flex-shrink: 0; }
     body.mobile-view #quiz-main-text, body.mobile-view #full-main-text,
     body.mobile-view #big-main-text { font-size: 2.5rem; }
@@ -58,6 +60,17 @@
         .rp-avatar, .rp-avatar.talking, .rp-bubble, .rp-heart { animation: none !important; }
     }
 
+    .game-paper {
+        background-color: #fffdf7;
+        border: 2px dashed #d9c6a6;
+        border-radius: 14px;
+        background-image:
+            linear-gradient(rgba(180, 83, 9, .12) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(180, 83, 9, .12) 1px, transparent 1px);
+        background-size: 25% 25%;
+        overflow: hidden;
+    }
+    .game-paper svg { display: block; }
     .writing-board {
         background-color: #0b1220;
         background-image:
@@ -133,6 +146,17 @@
     .level-0 { background: #e0f2fe !important; color: #0369a1 !important; border-color: #7dd3fc !important; }
     #flashcard-container > div { background: #fffdf8 !important; border-color: #eadfcb !important; }
     #audio-toast { background: #fffdf8 !important; color: #92400e !important; border-color: #f59e0b !important; }
+    .game-paper {
+        background-color: #fffdf7;
+        border: 2px dashed #d9c6a6;
+        border-radius: 14px;
+        background-image:
+            linear-gradient(rgba(180, 83, 9, .12) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(180, 83, 9, .12) 1px, transparent 1px);
+        background-size: 25% 25%;
+        overflow: hidden;
+    }
+    .game-paper svg { display: block; }
     .writing-board {
         background-color: #fffdf7 !important;
         background-image:
@@ -148,6 +172,54 @@
     #mode-switch-btn { background-image: linear-gradient(90deg, #0d9488, #f59e0b) !important; box-shadow: 0 10px 22px -16px rgba(13, 148, 136, .9); }
     .rp-avatar { background: #fff7ea !important; }
     .rp-bubble { box-shadow: 0 8px 20px -18px rgba(120, 53, 15, .6); }
+</style>
+<style id="dark-theme">
+    body.dark { background: #0b1220 !important; color: #e2e8f0 !important; }
+    body.dark header { background: linear-gradient(180deg, #0f172a, #0b1220) !important; border-bottom-color: #1e293b !important; box-shadow: none; }
+    body.dark nav { background: #0b1220 !important; border-color: #1e293b !important; }
+    body.dark #header-title { color: #fbbf24 !important; -webkit-text-fill-color: #fbbf24 !important; }
+    body.dark [class*="bg-slate-950"], body.dark [class*="bg-slate-900"] { background-color: #0b1220 !important; }
+    body.dark [class*="bg-slate-800"] { background-color: #111827 !important; }
+    body.dark [class*="bg-slate-700"] { background-color: #1e293b !important; }
+    body.dark [class*="bg-slate-600"] { background-color: #334155 !important; }
+    body.dark [class*="border-slate-"] { border-color: #334155 !important; }
+    body.dark [class*="border-indigo-"] { border-color: #4338ca !important; }
+    body.dark [class*="bg-indigo-950"] { background-color: #1e1b4b !important; }
+    body.dark [class*="bg-emerald-950"] { background-color: #064e3b !important; }
+    body.dark [class*="bg-rose-950"] { background-color: #4c0519 !important; }
+    body.dark [class*="text-slate-100"], body.dark [class*="text-slate-200"], body.dark [class*="text-slate-800"], body.dark [class*="text-slate-900"] { color: #f1f5f9 !important; }
+    body.dark [class*="text-slate-300"] { color: #cbd5e1 !important; }
+    body.dark [class*="text-slate-400"], body.dark [class*="text-slate-500"], body.dark [class*="text-slate-600"] { color: #94a3b8 !important; }
+    body.dark [class*="text-amber-700"], body.dark [class*="text-amber-800"] { color: #fbbf24 !important; }
+    body.dark [class*="text-amber-600"] { color: #fcd34d !important; }
+    body.dark [class*="text-emerald-600"], body.dark [class*="text-emerald-700"] { color: #34d399 !important; }
+    body.dark [class*="text-rose-500"], body.dark [class*="text-rose-600"] { color: #fb7185 !important; }
+    body.dark [class*="text-sky-600"] { color: #38bdf8 !important; }
+    body.dark [class*="text-slate-950"] { color: #0f172a !important; }
+    body.dark input, body.dark select, body.dark textarea { color: #e2e8f0 !important; }
+    body.dark input::placeholder { color: #64748b !important; }
+    body.dark select option, body.dark select optgroup { background-color: #111827 !important; color: #e2e8f0 !important; }
+    body.dark .game-paper { background-color: #0f172a !important; border-color: #475569 !important; background-image: linear-gradient(rgba(251,191,36,.2) 1px, transparent 1px), linear-gradient(90deg, rgba(251,191,36,.2) 1px, transparent 1px) !important; }
+    body.dark .writing-board { background-color: #0b1220 !important; background-image: repeating-linear-gradient(0deg, transparent 0 7px, rgba(251,191,36,.28) 7px 9px), repeating-linear-gradient(90deg, transparent 0 7px, rgba(251,191,36,.28) 7px 9px), linear-gradient(rgba(251,191,36,.15) 1px, transparent 1px), linear-gradient(90deg, rgba(251,191,36,.15) 1px, transparent 1px) !important; }
+    body.dark #flashcard-container > div { background: #111827 !important; border-color: #334155 !important; }
+    body.dark #audio-toast { background: #111827 !important; color: #fbbf24 !important; border-color: #d97706 !important; }
+    body.dark #game-story-modal > div { background: #111827 !important; border-color: #334155 !important; }
+    body.dark .level-1 { background: #064e3b !important; color: #6ee7b7 !important; border-color: #10b981 !important; }
+    body.dark .level-2 { background: #1e3a8a !important; color: #93c5fd !important; border-color: #3b82f6 !important; }
+    body.dark .level-3 { background: #4c1d95 !important; color: #c4b5fd !important; border-color: #8b5cf6 !important; }
+    body.dark .level-4 { background: #7c2d12 !important; color: #fdba74 !important; border-color: #f97316 !important; }
+    body.dark .level-0 { background: #0c4a6e !important; color: #7dd3fc !important; border-color: #0ea5e9 !important; }
+    body.dark .rp-avatar { background: #1e293b !important; }
+    body.dark [class*="text-amber-200"], body.dark [class*="text-amber-300"], body.dark [class*="text-amber-400"] { color: #fbbf24 !important; }
+    body.dark [class*="text-emerald-200"], body.dark [class*="text-emerald-300"], body.dark [class*="text-emerald-400"] { color: #4ade80 !important; }
+    body.dark [class*="text-rose-200"], body.dark [class*="text-rose-300"], body.dark [class*="text-rose-400"] { color: #fb7185 !important; }
+    body.dark [class*="text-indigo-200"], body.dark [class*="text-indigo-300"] { color: #a5b4fc !important; }
+    body.dark [class*="text-sky-200"], body.dark [class*="text-sky-300"] { color: #7dd3fc !important; }
+    body.dark [class*="bg-amber-50"] { background-color: #1f2937 !important; }
+    body.dark [class*="from-slate-800"], body.dark [class*="from-slate-900"] { --tw-gradient-from: #1e293b !important; }
+    body.dark [class*="to-slate-950"], body.dark [class*="to-slate-900"], body.dark [class*="to-slate-800"] { --tw-gradient-to: #0f172a !important; }
+    body.dark [class*="border-amber-300"], body.dark [class*="border-amber-200"] { border-color: #b45309 !important; }
+    body.dark #mode-switch-btn { box-shadow: none; }
 </style>
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
@@ -166,6 +238,7 @@
                 </div>
             </div>
             <button onclick="toggleMobileViewManual()" id="view-mode-btn" class="px-2.5 py-1.5 bg-slate-700 hover:bg-slate-600 text-amber-300 text-xs font-bold rounded-lg border border-slate-600 transition shrink-0">📱 โหมดมือถือ</button>
+            <button onclick="toggleTheme()" id="theme-btn" class="px-2.5 py-1.5 bg-slate-700 hover:bg-slate-600 text-amber-300 text-xs font-bold rounded-lg border border-slate-600 transition shrink-0">🌙 โหมดมืด</button>
         </div>
 
         <div class="flex items-center gap-2.5 flex-wrap justify-end w-full md:w-auto">
@@ -184,9 +257,35 @@
     </div>
 
     <nav class="bg-slate-900/90 border-t border-slate-800 px-4 py-2 flex flex-wrap justify-center gap-2 overflow-x-auto">
+        <select id="tab-jump" onchange="if(this.value)switchTab(this.value)" class="tab-btn bg-slate-800 text-slate-300 text-xs rounded-lg px-2 py-2 border border-slate-600 shrink-0">
+            <option value="" disabled>หมวดหมู่...</option>
+            <optgroup label="📚 เรียน">
+                <option value="quiz">🎯 สุ่ม 10 คำ</option>
+                <option value="daily">📅 เรียน 30 นาที</option>
+                <option value="review">🔁 ทบทวน</option>
+                <option value="fullquiz">📝 ทดสอบครบทุกคำ</option>
+                <option value="bigquiz">🏆 ทดสอบระดับ HSK</option>
+            </optgroup>
+            <optgroup label="🎧 ฝึกทักษะ">
+                <option value="listening">🎧 ฟังเสียง</option>
+                <option value="matching">⚡ จับคู่</option>
+                <option value="flashcard">🃏 แฟลชการ์ด</option>
+                <option value="writing">✍️ เขียน</option>
+                <option value="understand">🧩 เข้าใจคำ</option>
+            </optgroup>
+            <optgroup label="💬 สื่อสาร">
+                <option value="dialog">💬 บทสนทนา</option>
+                <option value="roleplay">🎭 สถานการณ์ AI</option>
+            </optgroup>
+            <optgroup label="🎮 เกม/สถิติ">
+                <option value="game">🏮 เกมบัณฑิตจนๆ</option>
+                <option value="stats">📊 สถิติ</option>
+            </optgroup>
+        </select>
         <button onclick="switchTab('quiz')" id="nav-quiz" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium bg-amber-500 text-slate-950 transition shadow">🎯 สุ่ม 10 คำ</button>
         <button onclick="switchTab('daily')" id="nav-daily" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">📅 เรียน 30 นาที</button>
         <button onclick="switchTab('review')" id="nav-review" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">🔁 ทบทวน</button>
+        <button onclick="switchTab('game')" id="nav-game" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">🏮 เกมบัณฑิตจนๆ</button>
         <button onclick="switchTab('fullquiz')" id="nav-fullquiz" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">📝 ทดสอบครบทุกคำ</button>
         <button onclick="switchTab('bigquiz')" id="nav-bigquiz" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">🏆 ทดสอบระดับ HSK</button>
         <button onclick="switchTab('listening')" id="nav-listening" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">🎧 โหมดฟังเสียง</button>
@@ -259,7 +358,7 @@
 
     <!-- TAB: DAILY 30 MIN -->
     <section id="tab-daily" class="hidden space-y-6">
-        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 md:p-6 shadow-xl max-w-3xl mx-auto space-y-5">
+        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 md:p-6 shadow-xl max-w-4xl mx-auto space-y-5">
             <div class="flex items-start justify-between flex-wrap gap-3">
                 <div>
                     <h2 class="text-lg md:text-xl font-bold text-amber-300">📅 แผนเรียนวันละ 30 นาที</h2>
@@ -308,7 +407,7 @@
 
     <!-- TAB: REVIEW -->
     <section id="tab-review" class="hidden space-y-6">
-        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 md:p-6 shadow-xl max-w-3xl mx-auto space-y-5">
+        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 md:p-6 shadow-xl max-w-4xl mx-auto space-y-5">
             <div>
                 <h2 class="text-lg md:text-xl font-bold text-amber-300">🔁 โหมดทบทวน</h2>
                 <p id="review-sub" class="text-slate-400 text-xs mt-1">ทบทวนคำที่ถึงกำหนด และคำเก่าที่เริ่มลืม</p>
@@ -342,6 +441,54 @@
             </div>
         </div>
     </section>
+
+    <!-- TAB: GAME -->
+    <section id="tab-game" class="hidden space-y-6">
+        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 md:p-6 shadow-xl max-w-4xl mx-auto space-y-5">
+            <div class="flex items-start justify-between flex-wrap gap-3">
+                <div>
+                    <h2 class="text-lg md:text-xl font-bold text-amber-300">🏮 เกมบัณฑิตจนๆ</h2>
+                    <p class="text-slate-400 text-xs mt-1">เรียนเขียนคำทีละบท HSK 1–4 → ฝึกเขียนบนกระดาษ → เก็บเงิน → ซื้อชุด ซ่อมบ้าน → สอบไล่ระดับจนได้เป็นบัณฑิต</p>
+                </div>
+                <div id="game-coins" class="text-lg font-bold text-amber-600 bg-slate-700 px-3 py-1 rounded-xl whitespace-nowrap">🪙 0</div>
+            </div>
+            <div id="game-scene" class="flex items-center gap-3 bg-slate-900/60 border border-slate-700 rounded-2xl p-3"></div>
+            <div id="game-tier" class="text-xs text-slate-500 font-semibold"></div>
+            <div id="game-arc" class="text-xs font-bold text-amber-700"></div>
+            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                <span>โหมดฝึกเขียน:</span>
+                <select id="game-reps-mode" onchange="gameSetRepsMode(this.value)" class="bg-slate-700 text-xs text-slate-200 rounded-lg px-2 py-1 border border-slate-600">
+                    <option value="fast">เร็ว 3+3</option>
+                    <option value="standard">มาตรฐาน 5+5</option>
+                    <option value="intense">เข้ม 10+10</option>
+                </select>
+                <span class="text-[11px] text-slate-400">ระบบเพิ่มรอบซ้ำให้อัตโนมัติถ้าเขียนผิดบ่อย</span>
+            </div>
+            <div id="game-lesson"></div>
+            <div id="game-goals" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+            <div class="flex flex-wrap gap-2">
+                <button id="game-job-btn" onclick="gameStartJob()" disabled class="px-4 py-2.5 bg-slate-700 text-slate-400 font-bold rounded-xl shadow transition text-sm">🧾 รับจ้างเขียนคำ</button>
+                <button id="game-exam-btn" onclick="gameStartExam()" class="px-4 py-2.5 bg-slate-700 text-slate-400 font-bold rounded-xl shadow transition text-sm">🏛️ เข้าสอบ</button>
+                <button onclick="gameShowStoryLog()" class="px-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-amber-300 font-semibold rounded-xl transition text-sm">📖 เนื้อเรื่อง</button>
+                <button onclick="gameReset()" class="px-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-rose-300 font-semibold rounded-xl transition text-sm">🔄 เริ่มเกมใหม่</button>
+            </div>
+            <div id="game-stats" class="text-xs text-slate-400"></div>
+            <div class="text-[11px] text-slate-400">✍️ เขียนด้วยนิ้ว/เมาส์บนกระดาษเปล่า · ระบบตรวจสโตรกจากข้อมูลตัวอักษรจีน (ต้องต่ออินเทอร์เน็ตครั้งแรก)</div>
+            <div id="game-stage" class="hidden"></div>
+        </div>
+    </section>
+
+    <div id="game-story-modal" class="hidden fixed inset-0 z-50 bg-black/40 p-3 md:p-6 flex items-center justify-center">
+        <div class="bg-white border border-amber-200 rounded-2xl shadow-2xl max-w-lg w-full max-h-[86vh] overflow-y-auto p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+                <div id="game-story-arc" class="text-xs font-bold text-amber-700"></div>
+                <button onclick="gameCloseStory()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">✕</button>
+            </div>
+            <h3 id="game-story-title" class="text-lg font-bold text-slate-800"></h3>
+            <div id="game-story-lines" class="space-y-3"></div>
+            <button onclick="gameCloseStory()" class="w-full px-4 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl text-sm">ไปต่อ →</button>
+        </div>
+    </div>
 
     <!-- TAB: FULL QUIZ -->
     <section id="tab-fullquiz" class="hidden space-y-6">
@@ -515,6 +662,15 @@
                 </div>
             </div>
             <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-4 space-y-4 max-h-[500px] overflow-y-auto" id="stats-chart-container"></div>
+            <div class="border-t border-slate-700 pt-4 space-y-2">
+                <div class="text-sm font-bold text-amber-700">💾 สำรอง / กู้คืนข้อมูล</div>
+                <p class="text-[11px] text-slate-500">สำรองสถิติ คำศัพท์ SRS แผนเรียน เกม และเนื้อเรื่อง — ไม่รวม API key</p>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="exportAppData()" class="px-3 py-2 bg-slate-700 hover:bg-slate-600 text-amber-300 text-xs font-bold rounded-lg border border-slate-600">⬇️ ดาวน์โหลดไฟล์สำรอง</button>
+                    <label class="px-3 py-2 bg-slate-700 hover:bg-slate-600 text-amber-300 text-xs font-bold rounded-lg border border-slate-600 cursor-pointer">⬆️ นำเข้าไฟล์<input type="file" accept="application/json,.json" onchange="importAppData(event)" class="hidden"></label>
+                </div>
+                <div id="backup-status" class="text-[11px] text-emerald-600 min-h-[1rem]"></div>
+            </div>
         </div>
     </section>
 
@@ -3107,7 +3263,7 @@ const T = {
         desc: 'ศัพท์ HSK 1–4 + ชีวิตในจีน รวม {n} คำ · แบ่งระดับและสถานการณ์ · ฟรี 100%',
         modeBtn: '🔄 สลับโหมด: คนจีนเรียนไทย (🇨🇳 ➔ 🇹🇭)',
         navQuiz: '🎯 สุ่ม 10 คำ', navFull: '📝 ทดสอบครบทุกคำ', navBig: '🏆 ทดสอบระดับ HSK',
-        navDaily: '📅 เรียน 30 นาที', navReview: '🔁 ทบทวน', navListening: '🎧 โหมดฟังเสียง', navMatching: '⚡ จับคู่ไว', navStats: '📊 กราฟสถิติ',
+        navDaily: '📅 เรียน 30 นาที', navReview: '🔁 ทบทวน', navGame: '🏮 เกมบัณฑิตจนๆ', navListening: '🎧 โหมดฟังเสียง', navMatching: '⚡ จับคู่ไว', navStats: '📊 กราฟสถิติ',
         navFlash: '🃏 คลังศัพท์ & 3D', navWriting: '✍️ ฝึกเขียน', navDialog: '💬 บทสนทนา', navUnderstand: '🧩 เข้าใจคำ', navRoleplay: '🎭 สถานการณ์ AI',
         roleplayTitle: '🎭 สถานการณ์จำลอง (AI Roleplay)', roleplaySend: 'ส่ง', roleplayHint: 'ใบ้', roleplayRestart: 'เริ่มใหม่',
         roleplayPlaceholder: 'พิมพ์ประโยคจีนเอง...',
@@ -3190,7 +3346,7 @@ const T = {
         desc: 'HSK 1–4 + 在中国生活词汇 共 {n} 词 · 按等级与情景分课 · 完全免费',
         modeBtn: '🔄 切换模式: 泰国人学汉语 (🇹🇭 ➔ 🇨🇳)',
         navQuiz: '🎯 10 词随机测', navFull: '📝 整课逐词测', navBig: '🏆 等级通关测',
-        navDaily: '📅 每天30分钟', navReview: '🔁 复习', navListening: '🎧 听力训练', navMatching: '⚡ 极速连连看', navStats: '📊 学习统计',
+        navDaily: '📅 每天30分钟', navReview: '🔁 复习', navGame: '🏮 科举游戏', navListening: '🎧 听力训练', navMatching: '⚡ 极速连连看', navStats: '📊 学习统计',
         navFlash: '🃏 单词卡 & 3D', navWriting: '✍️ 写字练习', navDialog: '💬 情景对话', navUnderstand: '🧩 理解词语', navRoleplay: '🎭 情景 AI',
         roleplayTitle: '🎭 情景模拟 (AI Roleplay)', roleplaySend: '发送', roleplayHint: '提示', roleplayRestart: '重新开始',
         roleplayPlaceholder: '输入你自己的中文...',
@@ -3547,7 +3703,7 @@ function syncUILanguage() {
     setText('view-mode-btn', isMobileViewActive ? t('desktop') : t('mobile'));
     setText('progress-label', t('progress'));
 
-    const navMap = { 'nav-quiz': 'navQuiz', 'nav-daily': 'navDaily', 'nav-review': 'navReview', 'nav-fullquiz': 'navFull', 'nav-bigquiz': 'navBig', 'nav-listening': 'navListening', 'nav-matching': 'navMatching', 'nav-stats': 'navStats', 'nav-flashcard': 'navFlash', 'nav-writing': 'navWriting', 'nav-dialog': 'navDialog', 'nav-understand': 'navUnderstand', 'nav-roleplay': 'navRoleplay' };
+    const navMap = { 'nav-quiz': 'navQuiz', 'nav-daily': 'navDaily', 'nav-review': 'navReview', 'nav-game': 'navGame', 'nav-fullquiz': 'navFull', 'nav-bigquiz': 'navBig', 'nav-listening': 'navListening', 'nav-matching': 'navMatching', 'nav-stats': 'navStats', 'nav-flashcard': 'navFlash', 'nav-writing': 'navWriting', 'nav-dialog': 'navDialog', 'nav-understand': 'navUnderstand', 'nav-roleplay': 'navRoleplay' };
     Object.keys(navMap).forEach(id => setText(id, t(navMap[id])));
 
     ['quiz', 'full', 'big'].forEach(p => {
@@ -3692,8 +3848,14 @@ function renderLevelProgress() {
 /* ---------- tabs ---------- */
 function switchTab(tab) {
     currentTab = tab;
+    const tj = document.getElementById('tab-jump');
+    if (tj) tj.value = tab;
+    if (tab !== 'game') {
+        const gm = document.getElementById('game-story-modal');
+        if (gm) gm.classList.add('hidden');
+    }
     clearInterval(matchingTimerInterval);
-    ['quiz', 'daily', 'review', 'fullquiz', 'bigquiz', 'listening', 'matching', 'stats', 'flashcard', 'writing', 'dialog', 'understand', 'roleplay'].forEach(k => {
+    ['quiz', 'daily', 'review', 'game', 'fullquiz', 'bigquiz', 'listening', 'matching', 'stats', 'flashcard', 'writing', 'dialog', 'understand', 'roleplay'].forEach(k => {
         const el = document.getElementById('tab-' + k);
         const nav = document.getElementById('nav-' + k);
         if (el) el.classList.toggle('hidden', k !== tab);
@@ -3701,6 +3863,7 @@ function switchTab(tab) {
     });
     if (tab === 'daily') initDailyTab();
     if (tab === 'review') refreshReviewTab();
+    if (tab === 'game') renderGame();
     if (tab === 'stats') renderStatsChart();
     if (tab === 'flashcard') { renderDictionary(); renderCurrentFlashcard(); }
     if (tab === 'matching') startMatchingGame();
@@ -3708,6 +3871,17 @@ function switchTab(tab) {
     if (tab === 'dialog') { renderDialog(); }
     if (tab === 'understand') { initUnderstand(); }
     if (tab === 'roleplay') { initRoleplay(); }
+}
+function applyTheme() {
+    const dark = (function () { try { return localStorage.getItem('hsk13_theme') === 'dark'; } catch (e) { return false; } })();
+    document.body.classList.toggle('dark', dark);
+    const b = document.getElementById('theme-btn');
+    if (b) b.innerText = dark ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+}
+function toggleTheme() {
+    const dark = !document.body.classList.contains('dark');
+    try { localStorage.setItem('hsk13_theme', dark ? 'dark' : 'light'); } catch (e) {}
+    applyTheme();
 }
 function toggleAppMode() {
     learningMode = learningMode === 'th_to_cn' ? 'cn_to_th' : 'th_to_cn';
@@ -6093,7 +6267,7 @@ function renderDailyQuestion(hanzi) {
         const v = toCn ? x.meaning : x.hanzi;
         if (options.length < 4 && options.indexOf(v) === -1) options.push(v);
     });
-    shuffleArray(options);
+    options = shuffleArray(options);
     opts.innerHTML = '';
     options.forEach(v => {
         const b = document.createElement('button');
@@ -6280,10 +6454,931 @@ function resetLearningData() {
         setTimeout(() => { if (st) st.innerText = ''; }, 4000);
     }
 }
+const BACKUP_KEYS = ['hsk13_stats', 'hsk13_memorized', 'hsk13_srs', 'hsk13_meta', 'hsk13_daily_plan', 'hsk13_last_open', 'hsk13_game', 'hsk13_game_job', 'hsk13_theme', 'hsk13_listen_pinyin'];
+function exportAppData() {
+    try {
+        const data = {};
+        BACKUP_KEYS.forEach(k => {
+            const v = localStorage.getItem(k);
+            if (v !== null) data[k] = v;
+        });
+        const payload = { app: 'hsk13', version: 1, exportedAt: new Date().toISOString(), data: data };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'hsk13-backup-' + todayKey() + '.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        setText('backup-status', '✓ ดาวน์โหลดไฟล์สำรองแล้ว');
+    } catch (e) {
+        setText('backup-status', '✗ สำรองไม่สำเร็จ');
+    }
+}
+function importAppData(ev) {
+    const input = ev && ev.target;
+    const file = input && input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+        try {
+            const payload = JSON.parse(String(reader.result));
+            const data = payload && payload.data ? payload.data : payload;
+            if (!data || typeof data !== 'object') throw new Error('bad');
+            if (!confirm('นำเข้าข้อมูลสำรองทับข้อมูลปัจจุบัน? (API key ไม่ถูกแทนที่)')) { if (input) input.value = ''; return; }
+            BACKUP_KEYS.forEach(k => localStorage.removeItem(k));
+            BACKUP_KEYS.forEach(k => {
+                if (typeof data[k] === 'string') localStorage.setItem(k, data[k]);
+            });
+            setText('backup-status', '✓ นำเข้าสำเร็จ กำลังโหลดใหม่...');
+            setTimeout(() => location.reload(), 500);
+        } catch (e) {
+            setText('backup-status', '✗ ไฟล์สำรองไม่ถูกต้อง');
+        } finally {
+            if (input) input.value = '';
+        }
+    };
+    reader.readAsText(file);
+}
+/* ---------- game: poor villager -> imperial exam (lesson-based handwriting) ---------- */
+const GAME_KEY = 'hsk13_game';
+const GAME_JOB_KEY = 'hsk13_game_job';
+const GAME_TIERS = [
+    { name: 'เด็กวัด (童生)', fee: 40, pay: 6, exams: 3 },
+    { name: '秀才 (秀才)', fee: 120, pay: 10, exams: 4 },
+    { name: '举人 (举人)', fee: 300, pay: 15, exams: 4 },
+    { name: '进士 (进士)', fee: 700, pay: 22, exams: 5 },
+    { name: 'บัณฑิต (状元)', fee: 0, pay: 30, exams: 0 }
+];
+const GAME_REPS_MODES = {
+    fast: { trace: 3, blank: 3, label: 'เร็ว 3+3' },
+    standard: { trace: 5, blank: 5, label: 'มาตรฐาน 5+5' },
+    intense: { trace: 10, blank: 10, label: 'เข้ม 10+10' }
+};
+const GAME_CLOTHES_COST = 70;
+const GAME_HOUSE_COST = 140;
+const GAME_LESSON_SIZE = 5;
+const GAME_TRACE_REPS = 10;
+const GAME_BLANK_REPS = 10;
+
+let game = loadJSON(GAME_KEY, null);
+if (!game || typeof game.coins !== 'number') {
+    game = { coins: 0, tier: 0, clothes: false, house: false, registered: false, jobs: 0, words: 0, correct: 0, wrong: 0, finished: false, lesson: 0, taught: false, weak: {}, storySeen: [], repsMode: 'fast' };
+}
+if (!game.weak || typeof game.weak !== 'object') game.weak = {};
+if (!Array.isArray(game.storySeen)) game.storySeen = [];
+if (!GAME_REPS_MODES[game.repsMode]) game.repsMode = 'fast';
+if (!game.finished && game.storySeen.indexOf(250) > -1) game.storySeen = game.storySeen.filter(a => a !== 250);
+if (typeof game.lesson !== 'number') game.lesson = 0;
+if (typeof game.taught !== 'boolean') game.taught = false;
+
+function gameSave() { try { localStorage.setItem(GAME_KEY, JSON.stringify(game)); } catch (e) {} }
+function gameSaveJob() {
+    try {
+        if (!gameJob) { localStorage.removeItem(GAME_JOB_KEY); return; }
+        const copy = {};
+        Object.keys(gameJob).forEach(k => {
+            if (k === 'writers' || k === 'teachWriters' || k === 'charStates') return;
+            copy[k] = gameJob[k];
+        });
+        copy.answered = false;
+        localStorage.setItem(GAME_JOB_KEY, JSON.stringify({ date: todayKey(), job: copy }));
+    } catch (e) {}
+}
+function gameClearSavedJob() {
+    try { localStorage.removeItem(GAME_JOB_KEY); } catch (e) {}
+}
+function gameRestoreJob() {
+    if (game.finished) { gameClearSavedJob(); return false; }
+    const saved = loadJSON(GAME_JOB_KEY, null);
+    if (!saved || !saved.job || saved.date !== todayKey()) { gameClearSavedJob(); return false; }
+    const j = saved.job;
+    if (!Array.isArray(j.words) || !j.words.length) { gameClearSavedJob(); return false; }
+    gameJob = j;
+    gameJob.writers = [];
+    gameJob.answered = false;
+    if (gameJob.type === 'practice') {
+        if (!GAME_REPS_MODES[gameJob.repsMode]) gameJob.repsMode = game.repsMode || 'fast';
+        const mode = GAME_REPS_MODES[gameJob.repsMode];
+        if (!gameJob.traceTarget) gameJob.traceTarget = mode.trace;
+        if (!gameJob.blankTarget) gameJob.blankTarget = mode.blank;
+        if (!gameJob.phase) gameJob.phase = 'trace';
+        gameJob.charStates = [];
+    }
+    return true;
+}
+function gameTier() { return GAME_TIERS[Math.min(game.tier, GAME_TIERS.length - 1)]; }
+function gamePayFor(word) {
+    let pay = gameTier().pay + Math.max(0, word.hanzi.length - 1) * 2;
+    if (game.clothes) pay += 3;
+    if (game.house) pay += 2;
+    return pay;
+}
+function gameLessonGroups() {
+    const out = [];
+    CHAPTERS.forEach(ch => {
+        if (ch.level < 1 || ch.level > 4) return;
+        for (let i = 0; i < ch.words.length; i += GAME_LESSON_SIZE) {
+            const words = ch.words.slice(i, i + GAME_LESSON_SIZE);
+            out.push({
+                chapter: ch,
+                words: words,
+                label: 'HSK ' + ch.level + ' · บทที่ ' + ch.idx + ' · คำที่ ' + (i + 1) + '-' + Math.min(i + GAME_LESSON_SIZE, ch.words.length)
+            });
+        }
+    });
+    return out;
+}
+function gameCurrentLesson() {
+    const groups = gameLessonGroups();
+    return groups[game.lesson] || null;
+}
+function gameStageEnds() {
+    const counts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    CHAPTERS.forEach(ch => {
+        if (ch.level >= 1 && ch.level <= 4) counts[ch.level] += Math.ceil(ch.words.length / GAME_LESSON_SIZE);
+    });
+    let cum = 0;
+    return [1, 2, 3, 4].map(l => (cum += counts[l]));
+}
+const GAME_STAGE_ENDS = gameStageEnds();
+function gameExamWords(n) {
+    const groups = gameLessonGroups();
+    const completed = Math.min(game.lesson, groups.length);
+    const start = game.tier === 0 ? 0 : GAME_STAGE_ENDS[game.tier - 1];
+    const end = GAME_STAGE_ENDS[game.tier] || groups.length;
+    const recent = [], old = [];
+    for (let i = 0; i < completed; i++) {
+        if (i >= start && i < end) recent.push.apply(recent, groups[i].words);
+        else if (i < start) old.push.apply(old, groups[i].words);
+    }
+    if (!recent.length) recent.push.apply(recent, old);
+    let picks = [];
+    if (old.length) picks = picks.concat(shuffleArray(old).slice(0, Math.ceil(n * 0.4)));
+    picks = picks.concat(shuffleArray(recent).slice(0, Math.max(0, n - picks.length)));
+    if (picks.length < n) picks = picks.concat(shuffleArray(old).slice(0, n - picks.length));
+    if (!picks.length && groups[0]) picks = groups[0].words.slice();
+    return shuffleArray(picks).slice(0, n);
+}
+function gameExamReady() {
+    if (game.tier >= GAME_TIERS.length - 1) return false;
+    if (game.lesson < GAME_STAGE_ENDS[game.tier]) return false;
+    if (!game.registered) return false;
+    if (game.tier >= 1 && !game.clothes) return false;
+    if (game.tier >= 2 && !game.house) return false;
+    return true;
+}
+function gameExamHint() {
+    if (game.tier >= GAME_TIERS.length - 1) return 'จบหลักสูตรแล้ว';
+    const need = GAME_STAGE_ENDS[game.tier];
+    if (game.lesson < need) return 'ต้องเรียนจบ HSK ' + (game.tier + 1) + ' (บทเรียนที่ ' + need + ') ก่อน';
+    if (!game.registered) return 'ต้องจ่ายค่าสมัครสอบก่อน';
+    if (game.tier >= 1 && !game.clothes) return 'ต้องซื้อชุดให้เรียบร้อยก่อนเข้าสอบ';
+    if (game.tier >= 2 && !game.house) return 'ต้องซ่อมบ้านให้อยู่ได้ก่อนเข้าสอบ';
+    return '';
+}
+function renderGame() {
+    if (!document.getElementById('game-coins')) return;
+    setText('game-coins', '🪙 ' + fmtNum(game.coins));
+    const t = gameTier();
+    setText('game-tier', 'ระดับ: ' + t.name + ' · ค่าสอบ ' + fmtNum(t.fee) + ' เหรียญ');
+    setText('game-arc', gameArcName());
+    const repsSel = document.getElementById('game-reps-mode');
+    if (repsSel) { repsSel.value = game.repsMode || 'fast'; repsSel.disabled = !!gameJob; }
+    const scene = document.getElementById('game-scene');
+    if (scene) {
+        const house = game.house ? '🏠' : '🏚️';
+        const clothes = game.clothes ? '🧥' : '👕';
+        scene.innerHTML = '<div class="text-5xl md:text-6xl">' + house + '</div>'
+            + '<div class="flex-1 min-w-0"><div class="font-bold text-amber-800">' + (game.finished ? '🎉 คุณได้เป็นบัณฑิตแล้ว!' : 'ชาวบ้านยากจนผู้มุ่งมั่น') + '</div>'
+            + '<div class="text-xs text-slate-500 mt-1">' + (game.finished ? 'เรื่องราวจบแล้ว — เริ่มใหม่ได้ทุกเมื่อ' : 'เรียนเขียนคำทีละบทกับชาวบ้าน → เก็บเงินไปสอบและพัฒนาชีวิต') + '</div>'
+            + '<div class="text-2xl mt-1">🧑‍🌾 ' + clothes + ' ' + house + '</div></div>';
+    }
+    renderGameLesson();
+    const goals = document.getElementById('game-goals');
+    const finishedGoals = !!(goals && game.finished);
+    if (finishedGoals) {
+        goals.innerHTML = '<div class="sm:col-span-3 text-center bg-amber-50 border border-amber-300 rounded-xl p-4 text-sm text-amber-800 font-bold">🏆 คุณได้เป็นบัณฑิตแล้ว — จบเส้นทางชาวบ้านสู่ขุนนาง</div>';
+    }
+    if (goals && !finishedGoals) {
+        const fee = t.fee;
+        const needLesson = GAME_STAGE_ENDS[game.tier] || 0;
+        const canFee = !game.registered && game.coins >= fee && game.lesson >= needLesson;
+        const canClothes = !game.clothes && game.coins >= GAME_CLOTHES_COST;
+        const canHouse = !game.house && game.coins >= GAME_HOUSE_COST;
+        goals.innerHTML =
+            '<div class="bg-slate-900/60 border border-slate-700 rounded-xl p-3 space-y-2">'
+            + '<div class="text-xs font-bold text-amber-700">🏛️ ค่าสมัครสอบ</div>'
+            + '<div class="text-[11px] text-slate-500">จ่าย ' + fmtNum(fee) + ' เหรียญ เพื่อเข้าสอบระดับ ' + t.name + '</div>'
+            + (game.registered ? '<div class="text-xs text-emerald-600 font-bold">✓ จ่ายแล้ว — พร้อมสอบ</div>' : (game.lesson < needLesson ? '<div class="text-[11px] text-rose-500">ต้องเรียนจบ HSK ' + (game.tier + 1) + ' (บทเรียนที่ ' + needLesson + ') ก่อน</div>' : '<button onclick="gamePayExam()" class="w-full px-2 py-1.5 text-xs rounded-lg font-bold ' + (canFee ? 'bg-amber-500 text-slate-950' : 'bg-slate-700 text-slate-400') + '" ' + (canFee ? '' : 'disabled') + '>จ่ายค่าสมัคร</button>'))
+            + '</div>'
+            + '<div class="bg-slate-900/60 border border-slate-700 rounded-xl p-3 space-y-2">'
+            + '<div class="text-xs font-bold text-amber-700">🧥 ชุดสะอาด</div>'
+            + '<div class="text-[11px] text-slate-500">ซื้อ ' + fmtNum(GAME_CLOTHES_COST) + ' เหรียญ · งานได้เงินเพิ่ม +3</div>'
+            + (game.clothes ? '<div class="text-xs text-emerald-600 font-bold">✓ มีชุดแล้ว</div>' : '<button onclick="gameBuyClothes()" class="w-full px-2 py-1.5 text-xs rounded-lg font-bold ' + (canClothes ? 'bg-amber-500 text-slate-950' : 'bg-slate-700 text-slate-400') + '" ' + (canClothes ? '' : 'disabled') + '>ซื้อชุด</button>')
+            + '</div>'
+            + '<div class="bg-slate-900/60 border border-slate-700 rounded-xl p-3 space-y-2">'
+            + '<div class="text-xs font-bold text-amber-700">🏠 ซ่อมบ้าน</div>'
+            + '<div class="text-[11px] text-slate-500">ซ่อม ' + fmtNum(GAME_HOUSE_COST) + ' เหรียญ · งานได้เงินเพิ่ม +2 และรับงานได้มากขึ้น</div>'
+            + (game.house ? '<div class="text-xs text-emerald-600 font-bold">✓ บ้านแข็งแรงแล้ว</div>' : '<button onclick="gameBuyHouse()" class="w-full px-2 py-1.5 text-xs rounded-lg font-bold ' + (canHouse ? 'bg-amber-500 text-slate-950' : 'bg-slate-700 text-slate-400') + '" ' + (canHouse ? '' : 'disabled') + '>ซ่อมบ้าน</button>')
+            + '</div>';
+    }
+    const examBtn = document.getElementById('game-exam-btn');
+    if (examBtn) {
+        const ready = gameExamReady();
+        examBtn.disabled = !ready;
+        examBtn.className = 'px-4 py-2.5 rounded-xl font-bold shadow transition text-sm ' + (ready ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-700 text-slate-400');
+        examBtn.title = gameExamHint();
+        examBtn.innerText = ready ? '🏛️ เข้าสอบ (' + t.exams + ' ข้อ)' : '🏛️ ' + (gameExamHint() || 'ยังไม่พร้อมสอบ');
+    }
+    const jobBtn = document.getElementById('game-job-btn');
+    if (jobBtn) {
+        const jobReady = game.lesson >= 1 && !gameJob && !game.finished;
+        jobBtn.disabled = !jobReady;
+        jobBtn.className = 'px-4 py-2.5 rounded-xl font-bold shadow transition text-sm ' + (jobReady ? 'bg-amber-500 hover:bg-amber-400 text-slate-950' : 'bg-slate-700 text-slate-400');
+        jobBtn.title = game.lesson < 1 ? 'ต้องฝึกเขียนจบบทแรกก่อน' : '';
+        jobBtn.innerText = game.lesson < 1 ? '🧾 รับจ้าง (ฝึกเขียนก่อน)' : '🧾 รับจ้างเขียนคำ';
+    }
+    setText('game-stats', 'เรียนจบ ' + game.lesson + ' บท · เขียนถูก ' + game.correct + ' คำ · ผิด ' + game.wrong + ' คำ');
+    if (!gameJob) document.getElementById('game-stage').classList.add('hidden');
+    maybeShowStory();
+}
+function renderGameLesson() {
+    const box = document.getElementById('game-lesson');
+    if (!box) return;
+    const groups = gameLessonGroups();
+    if (game.lesson >= groups.length) {
+        box.innerHTML = '<div class="text-center text-sm bg-emerald-50 border border-emerald-300 rounded-xl p-4 text-emerald-700 font-bold">🎓 เรียนครบทุกบท HSK 1–4 แล้ว!</div>';
+        return;
+    }
+    const g = groups[game.lesson];
+    const preview = g.words.map(w => w.hanzi).join(' · ');
+    box.innerHTML = '<div class="bg-amber-50 border border-amber-300 rounded-xl p-3 space-y-2">'
+        + '<div class="flex items-center justify-between flex-wrap gap-2">'
+        + '<div class="text-xs font-bold text-amber-700">📖 บทเรียนที่ ' + (game.lesson + 1) + ' / ' + groups.length + '</div>'
+        + '<div class="text-[11px] text-slate-500">' + g.label + '</div>'
+        + '</div>'
+        + '<div class="text-xs text-slate-600">คำในบท: <span class="chinese-font text-base text-amber-800">' + preview + '</span> (' + g.words.length + ' คำ)</div>'
+        + (Object.keys(game.weak || {}).length ? '<div class="text-[11px] text-rose-500">🔁 คำที่ต้องฝึกซ้ำ: ' + Object.keys(game.weak).length + ' คำ — จะถูกดึงมาฝึกในรอบถัดไป</div>' : '')
+        + '<div class="flex flex-wrap gap-2 pt-1">'
+        + (game.taught
+            ? '<button onclick="gameStartPractice()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-sm">✍️ ฝึกเขียนบทนี้ (' + g.words.length + ' คำ)</button>'
+            : '<button onclick="gameStartLesson()" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl text-sm">📖 เริ่มเรียนบทนี้ (สอนก่อน)</button>')
+        + (game.taught ? '<span class="text-[11px] text-emerald-600 self-center">✓ เรียนแล้ว — พร้อมฝึกเขียน</span>' : '<span class="text-[11px] text-slate-500 self-center">ต้องเรียนก่อนจึงจะฝึกเขียนได้</span>')
+        + '</div></div>';
+}
+
+let gameJob = null;
+
+function gameStartLesson() {
+    if (gameJob) return;
+    const g = gameCurrentLesson();
+    if (!g) return;
+    gameJob = { type: 'teach', words: g.words, idx: 0, total: g.words.length, writers: [] };
+    gameSaveJob();
+    renderTeachStage();
+}
+function renderTeachStage() {
+    const rs = document.getElementById('game-reps-mode');
+    if (rs) rs.disabled = true;
+    const st = document.getElementById('game-stage');
+    if (!gameJob || gameJob.type !== 'teach') return;
+    st.classList.remove('hidden');
+    const w = gameJob.words[gameJob.idx];
+    const chars = Array.from(w.hanzi);
+    const boxes = chars.map((c, i) =>
+        '<div class="flex flex-col items-center">'
+        + '<div id="teach-char-' + i + '" class="bg-white border border-slate-300 rounded-xl" style="width:130px;height:130px"></div>'
+        + '<button onclick="gameAnimateChar(' + i + ')" class="mt-1 text-[11px] text-amber-700 font-semibold">▶ ดูสโตรก</button>'
+        + '</div>'
+    ).join('');
+    st.innerHTML = '<div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 md:p-6 space-y-4">'
+        + '<div class="flex items-center justify-between flex-wrap gap-2">'
+        + '<div class="font-bold text-amber-700">📖 เรียนบท · คำที่ ' + (gameJob.idx + 1) + ' / ' + gameJob.total + '</div>'
+        + '<div class="text-sm font-bold text-amber-600">🪙 ' + fmtNum(game.coins) + '</div>'
+        + '</div>'
+        + '<div class="text-center space-y-2">'
+        + '<div class="flex justify-center gap-3 flex-wrap">' + boxes + '</div>'
+        + '<div class="text-lg font-bold text-amber-700">' + w.pinyin + '</div>'
+        + '<div class="text-base text-slate-800 font-medium">' + w.meaning + '</div>'
+        + (w.example ? '<div class="text-xs text-slate-500 chinese-font">' + w.example + '</div>' : '')
+        + '<button onclick="playAudio(\'' + String(w.hanzi).replace(/'/g, "\\'") + '\')" class="px-3 py-1.5 bg-amber-500 text-slate-950 text-xs font-bold rounded-lg">🔊 ฟังเสียง</button>'
+        + '</div>'
+        + '<div class="text-center text-xs text-slate-400">แตะ "ดูสโตรก" เพื่อดูวิธีเขียนทีละขีด</div>'
+        + '<div class="flex justify-center gap-2">'
+        + '<button onclick="gameTeachNext()" class="px-4 py-2 bg-emerald-600 text-white font-bold rounded-xl text-sm">' + (gameJob.idx + 1 >= gameJob.total ? 'เริ่มฝึกเขียน →' : 'คำถัดไป →') + '</button>'
+        + '<button onclick="gameCloseStage()" class="px-3 py-2 bg-slate-700 text-slate-300 font-semibold rounded-xl text-sm">ยกเลิก</button>'
+        + '</div></div>';
+    const job = gameJob;
+    ensureHanziWriter(ok => {
+        if (!ok || gameJob !== job) { setText('game-stats', 'โหลดข้อมูลสโตรกไม่ได้ — ต้องต่ออินเทอร์เน็ต'); return; }
+        job.writers = [];
+        chars.forEach((ch, i) => {
+            const target = document.getElementById('teach-char-' + i);
+            if (!target) return;
+            try {
+                job.writers[i] = window.HanziWriter.create(target, ch, {
+                    width: 130, height: 130, padding: 8,
+                    showCharacter: true, showOutline: true,
+                    strokeColor: '#b45309', radicalColor: '#d97706',
+                    highlightColor: '#f59e0b', outlineColor: '#e7d5b8'
+                });
+            } catch (e) {}
+        });
+    });
+    setTimeout(gameScrollStage, 120);
+}
+function gameAnimateChar(i) {
+    if (!gameJob || !gameJob.writers || !gameJob.writers[i]) return;
+    try { gameJob.writers[i].animateCharacter(); } catch (e) {}
+}
+function gameTeachNext() {
+    if (!gameJob || gameJob.type !== 'teach') return;
+    if (gameJob.idx + 1 >= gameJob.total) { gameFinishTeach(); return; }
+    gameJob.idx++;
+    gameSaveJob();
+    renderTeachStage();
+}
+function gameFinishTeach() {
+    game.taught = true;
+    gameSave();
+    gameJob = null;
+    gameClearSavedJob();
+    renderGame();
+    gameStartPractice();
+}
+function gameJobWords(n) {
+    const groups = gameLessonGroups();
+    let pool = [];
+    for (let i = 0; i < Math.min(game.lesson, groups.length); i++) pool = pool.concat(groups[i].words);
+    if (!pool.length) pool = groups[0] ? groups[0].words : [];
+    return shuffleArray(pool).slice(0, n);
+}
+function gameStartJob() {
+    if (gameJob || game.finished) return;
+    if (game.lesson < 1) { alert('ต้องฝึกเขียนจบบทแรกก่อนจึงจะรับจ้างได้'); return; }
+    const words = gameJobWords(game.house ? 4 : 3);
+    if (!words.length) { alert('ยังไม่มีคำให้รับจ้าง'); return; }
+    gameJob = { type: 'job', words: words, idx: 0, score: 0, total: words.length, answered: false, charStates: [], writers: [], lastOk: false, lastPay: 0, wrong: false, retried: [], earned: 0, cleanCount: 0 };
+    gameSaveJob();
+    renderGameStage();
+}
+function gameSetRepsMode(value) {
+    if (gameJob) { const rs = document.getElementById('game-reps-mode'); if (rs) rs.value = game.repsMode || 'fast'; return; }
+    if (!GAME_REPS_MODES[value]) return;
+    game.repsMode = value;
+    gameSave();
+    renderGame();
+}
+function gameStartPractice() {
+    if (gameJob || !game.taught) return;
+    const g = gameCurrentLesson();
+    if (!g) return;
+    const weakWords = Object.keys(game.weak || {})
+        .sort((a, b) => (game.weak[b] || 0) - (game.weak[a] || 0))
+        .map(h => BY_HANZI.get(h)).filter(Boolean)
+        .filter(w => !g.words.some(x => x.hanzi === w.hanzi))
+        .slice(0, 2);
+    const words = g.words.concat(weakWords);
+    if (!words.length) return;
+    const mode = GAME_REPS_MODES[game.repsMode] || GAME_REPS_MODES.fast;
+    gameJob = { type: 'practice', words: words, idx: 0, score: 0, total: words.length, answered: false, charStates: [], writers: [], lastOk: false, lastPay: 0, wrong: false, retried: [], phase: 'trace', trace: 0, blank: 0, blankMistakes: 0, repsMode: game.repsMode, traceTarget: mode.trace, blankTarget: mode.blank + (weakWords.length ? 1 : 0) };
+    gameSaveJob();
+    renderGameStage();
+}
+function gameStartExam() {
+    if (gameJob || game.finished) return;
+    if (!gameExamReady()) { alert(gameExamHint()); return; }
+    const words = gameExamWords(gameTier().exams);
+    if (!words.length) { alert('ยังไม่มีคำสำหรับสอบ'); return; }
+    game.registered = false;
+    gameSave();
+    gameJob = { type: 'exam', words: words, idx: 0, score: 0, total: words.length, answered: false, charStates: [], writers: [], lastOk: false, wrong: false };
+    gameSaveJob();
+    renderGameStage();
+}
+function gameCurrentWord() { return gameJob ? gameJob.words[gameJob.idx] : null; }
+function gamePlayWord() {
+    const w = gameCurrentWord();
+    if (w) speakChinese(w.hanzi);
+}
+function gameAudioBtn() {
+    return '<button onclick="gamePlayWord()" class="mt-1 px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold rounded-lg">🔊 ฟังเสียงคำนี้</button>';
+}
+function renderGameStage() {
+    const rs = document.getElementById('game-reps-mode');
+    if (rs) rs.disabled = true;
+    const st = document.getElementById('game-stage');
+    if (!gameJob) { st.classList.add('hidden'); return; }
+    st.classList.remove('hidden');
+    const word = gameCurrentWord();
+    const isExam = gameJob.type === 'exam';
+    const isPractice = gameJob.type === 'practice';
+    const chars = Array.from(word.hanzi);
+    const paperSize = (window.innerWidth < 640 || isMobileViewActive) ? 170 : 210;
+    const repLine = isPractice
+        ? '<div class="text-xs font-bold text-amber-700">' + (gameJob.phase === 'trace' ? 'คัดตามเงา ' : 'เขียนเอง ') + (gameJob.phase === 'trace' ? gameJob.trace : gameJob.blank) + ' / ' + (gameJob.phase === 'trace' ? (gameJob.traceTarget || 3) : (gameJob.blankTarget || 3)) + '</div>'
+        : '';
+    const papers = chars.map((c, i) =>
+        '<div class="flex flex-col items-center gap-1">'
+        + '<div class="text-[11px] text-slate-500">ตัวที่ ' + (i + 1) + '</div>'
+        + '<div id="game-paper-' + i + '" class="game-paper" style="width:' + paperSize + 'px;height:' + paperSize + 'px"></div>'
+        + '<div id="game-char-status-' + i + '" class="text-[11px] h-4 text-emerald-600 font-bold"></div>'
+        + '</div>'
+    ).join('');
+    st.innerHTML = '<div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 md:p-6 space-y-4">'
+        + '<div class="flex items-center justify-between flex-wrap gap-2">'
+        + '<div class="font-bold text-amber-700">' + (isExam ? '🏛️ สนามสอบ · ข้อที่ ' : isPractice ? '✍️ ฝึกเขียนบท · คำที่ ' : '🧾 รับจ้างเขียน · คำที่ ') + (gameJob.idx + 1) + ' / ' + gameJob.total + '</div>'
+        + (isExam ? '<div class="text-sm font-bold text-emerald-600">คะแนน ' + gameJob.score + '</div>' : '<div class="text-sm font-bold text-amber-600">🪙 ' + fmtNum(game.coins) + '</div>')
+        + '</div>'
+        + '<div class="text-center space-y-1">'
+        + '<div class="text-sm text-slate-500">' + (isExam ? 'เขียนคำนี้ให้ถูกต้องบนกระดาษ' : isPractice ? (gameJob.phase === 'trace' ? 'คัดตามเงาที่ให้' : 'เขียนเองบนกระดาษเปล่า') : 'เขียนคำนี้ให้ถูกต้อง') + '</div>'
+        + '<div class="text-base font-bold text-slate-800">' + word.meaning + '</div>'
+        + '<div class="text-xs text-amber-600">' + word.pinyin + ' · ' + chars.length + ' ตัวอักษร · เขียนให้ครบทุกตัว</div>'
+        + repLine
+        + gameAudioBtn()
+        + '</div>'
+        + '<div id="game-papers" class="flex flex-wrap justify-center gap-3">' + papers + '</div>'
+        + '<div id="game-feedback" class="text-center min-h-[1.5rem]"></div>'
+        + '<div id="game-actions" class="flex flex-wrap justify-center gap-2"></div>'
+        + '</div>';
+    gameJob.charStates = chars.map(() => ({ done: false, mistakes: 0 }));
+    gameJob.writers = [];
+    gameUpdateActions();
+    gameInitPapers(word, chars, paperSize);
+    setTimeout(gameScrollStage, 120);
+}
+function gameScrollStage() {
+    const st = document.getElementById('game-stage');
+    if (!st) return;
+    const y = st.getBoundingClientRect().top + window.scrollY - 90;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+}
+function gameInitPapers(word, chars, size) {
+    const job = gameJob;
+    ensureHanziWriter(ok => {
+        if (!ok) { setText('game-feedback', 'โหลดข้อมูลสโตรกไม่ได้ — ต้องต่ออินเทอร์เน็ต'); return; }
+        if (gameJob !== job) return;
+        chars.forEach((ch, i) => {
+            const target = document.getElementById('game-paper-' + i);
+            if (!target) return;
+            try {
+                const writer = window.HanziWriter.create(target, ch, {
+                    width: size, height: size, padding: Math.round(size * 0.05),
+                    showCharacter: false, showOutline: job.type === 'practice' && job.phase === 'trace',
+                    strokeColor: '#b45309', radicalColor: '#d97706',
+                    highlightColor: '#f59e0b', drawingColor: '#b45309',
+                    outlineColor: '#d8bfa0', strokeAnimationSpeed: 1, delayBetweenStrokes: 20,
+                    onLoadCharDataError: () => setText('game-feedback', 'โหลดข้อมูลตัวอักษรไม่ได้')
+                });
+                job.writers[i] = writer;
+                writer.quiz({
+                    showHintAfterMisses: 5,
+                    onComplete: summary => {
+                        if (gameJob !== job || job.answered) return;
+                        job.charStates[i] = { done: true, mistakes: summary.totalMistakes || 0 };
+                        const stt = document.getElementById('game-char-status-' + i);
+                        if (stt) stt.innerText = '✓ เขียนครบ';
+                        gameCheckAllDone();
+                    }
+                });
+            } catch (e) { setText('game-feedback', 'เริ่มกระดาษเขียนไม่ได้'); }
+        });
+        setText('game-feedback', 'เขียนคำนี้บนกระดาษทีละตัวให้ครบ');
+    });
+}
+function gameCheckAllDone() {
+    if (!gameJob || gameJob.answered) return;
+    if (!gameJob.charStates.every(s => s.done)) return;
+    if (gameJob.type === 'practice') { gamePracticeRepDone(); return; }
+    gameJob.answered = true;
+    const word = gameCurrentWord();
+    const mistakes = gameJob.charStates.reduce((a, s) => a + s.mistakes, 0);
+    const perfect = mistakes === 0;
+    const pass = mistakes <= 2;
+    const isPractice = gameJob.type === 'practice';
+    const isExam = gameJob.type === 'exam';
+    const isJob = gameJob.type === 'job';
+    game.words++;
+    gameJob.lastOk = pass;
+    gameJob.lastPay = 0;
+    if (pass) {
+        game.correct++;
+        if (isPractice) {
+            if (game.weak[word.hanzi]) delete game.weak[word.hanzi];
+        } else if (isExam) {
+            gameJob.score++;
+        } else if (isJob) {
+            const full = gamePayFor(word);
+            const pay = perfect ? full : Math.max(1, Math.round(full * 0.5));
+            game.coins += pay;
+            gameJob.lastPay = pay;
+            gameJob.earned += pay;
+            if (perfect) gameJob.cleanCount++;
+            if (game.weak[word.hanzi]) delete game.weak[word.hanzi];
+        }
+    } else {
+        game.wrong++;
+        game.weak[word.hanzi] = (game.weak[word.hanzi] || 0) + 1;
+        if (isPractice) gameQueueRetry(word);
+    }
+    gameSave();
+    const fb = document.getElementById('game-feedback');
+    if (fb) {
+        fb.className = 'text-center min-h-[1.5rem] font-bold ' + (pass ? 'text-emerald-600' : 'text-rose-600');
+        if (perfect) {
+            fb.innerText = '✓ เขียนถูกต้องไร้ที่ติ!' + (isJob ? ' ได้เต็ม +' + gameJob.lastPay + ' เหรียญ' : isExam ? ' +1 คะแนน' : ' ผ่านการฝึก');
+        } else if (pass) {
+            fb.innerText = '✓ ผ่าน (แก้สโตรก ' + mistakes + ' ครั้ง) — ' + (isJob ? 'ได้ครึ่งเดียว +' + gameJob.lastPay + ' เหรียญ' : isExam ? '+1 คะแนน' : 'ฝึกผ่าน');
+        } else {
+            fb.innerText = '✗ ผิด ' + mistakes + ' ครั้ง — ไม่ได้เงิน' + (isPractice ? ' · จะให้เขียนคำนี้ซ้ำในบทนี้' : isJob ? ' · คำนี้จะถูกดึงไปฝึกซ้ำ' : ' · คำนี้จะถูกดึงไปฝึกซ้ำ');
+        }
+    }
+    gameUpdateActions();
+}
+function gameQueueRetry(word) {
+    if (!gameJob || gameJob.type !== 'practice') return;
+    if (!gameJob.retried) gameJob.retried = [];
+    if (gameJob.retried.indexOf(word.hanzi) > -1) return;
+    gameJob.retried.push(word.hanzi);
+    gameJob.words.push(word);
+    gameJob.total = gameJob.words.length;
+}
+function gamePracticeRepDone() {
+    const mistakes = gameJob.charStates.reduce((a, s) => a + s.mistakes, 0);
+    if (gameJob.phase === 'trace') {
+        gameJob.trace++;
+        if (gameJob.trace >= (gameJob.traceTarget || 3)) { gameJob.phase = 'blank'; gameJob.blank = 0; }
+        gamePracticeResetRep();
+        return;
+    }
+    gameJob.blank++;
+    gameJob.blankMistakes += mistakes;
+    const mode = GAME_REPS_MODES[gameJob.repsMode] || GAME_REPS_MODES.fast;
+    if (mistakes > 2 && gameJob.blankTarget < mode.blank + 3) gameJob.blankTarget++;
+    if (gameJob.blank >= (gameJob.blankTarget || 3)) { gameFinishPracticeWord(); return; }
+    gamePracticeResetRep();
+}
+function gamePracticeResetRep() {
+    gameJob.answered = false;
+    gameJob.charStates = [];
+    gameJob.writers = [];
+    gameSaveJob();
+    renderGameStage();
+}
+function gameFinishPracticeWord() {
+    if (!gameJob) return;
+    const word = gameCurrentWord();
+    const mistakes = gameJob.blankMistakes;
+    const pass = mistakes <= (gameJob.blankTarget || 3);
+    gameJob.answered = true;
+    game.words++;
+    if (pass) {
+        game.correct++;
+        if (game.weak[word.hanzi]) delete game.weak[word.hanzi];
+    } else {
+        game.wrong++;
+        game.weak[word.hanzi] = (game.weak[word.hanzi] || 0) + 1;
+    }
+    gameSave();
+    const fb = document.getElementById('game-feedback');
+    if (fb) {
+        fb.className = 'text-center min-h-[1.5rem] font-bold ' + (pass ? 'text-emerald-600' : 'text-rose-600');
+        fb.innerText = pass
+            ? '✓ ฝึกครบ ' + gameJob.traceTarget + ' เงา + ' + gameJob.blankTarget + ' กระดาษเปล่าแล้ว!'
+            : '✗ ฝึกครบแล้ว แต่แก้สโตรกรวม ' + mistakes + ' ครั้ง — จะถูกดึงไปฝึกซ้ำ';
+    }
+    gameUpdateActions();
+}
+function gameRevealAnswer() {
+    if (!gameJob || gameJob.answered || gameJob.type === 'practice') return;
+    gameJob.answered = true;
+    gameJob.lastOk = false;
+    gameJob.wrong = true;
+    game.wrong++;
+    game.words++;
+    const word = gameCurrentWord();
+    game.weak[word.hanzi] = (game.weak[word.hanzi] || 0) + 1;
+    if (gameJob.type === 'practice') gameQueueRetry(word);
+    gameSave();
+    gameJob.writers.forEach(w => {
+        try { w.cancelQuiz(); } catch (e) {}
+        try { w.showCharacter(); } catch (e) {}
+    });
+    gameJob.charStates.forEach((s, i) => {
+        const stt = document.getElementById('game-char-status-' + i);
+        if (stt) stt.innerText = '✗ เฉลย';
+    });
+    const fb = document.getElementById('game-feedback');
+    if (fb) {
+        fb.className = 'text-center min-h-[1.5rem] text-rose-600 font-bold';
+        fb.innerText = '✗ ยังไม่ได้เขียน — เฉลยคำว่า ' + word.hanzi + (gameJob.type === 'practice' ? ' · จะให้เขียนซ้ำอีกครั้ง' : '');
+    }
+    gameUpdateActions();
+}
+function gameUpdateActions() {
+    const box = document.getElementById('game-actions');
+    if (!box || !gameJob) return;
+    if (gameJob.answered) {
+        box.innerHTML = '<button onclick="gameNext()" class="px-4 py-2 bg-amber-500 text-slate-950 font-bold rounded-xl text-sm">' + (gameJob.idx + 1 >= gameJob.total ? 'ดูผล' : 'คำถัดไป') + '</button>';
+    } else if (gameJob.type === 'practice') {
+        box.innerHTML = '<button onclick="gameCloseStage()" class="px-3 py-2 bg-slate-700 text-slate-300 font-semibold rounded-xl text-sm">ยกเลิกการฝึก</button>';
+    } else if (gameJob.type === 'exam') {
+        box.innerHTML = '<button onclick="gameRevealAnswer()" class="px-3 py-2 bg-slate-700 text-amber-300 font-semibold rounded-xl text-sm">💡 เฉลย (นับว่าผิด)</button>';
+    } else {
+        box.innerHTML = '<button onclick="gameRevealAnswer()" class="px-3 py-2 bg-slate-700 text-amber-300 font-semibold rounded-xl text-sm">💡 เฉลย (นับว่าผิด)</button>'
+            + '<button onclick="gameCloseStage()" class="px-3 py-2 bg-slate-700 text-slate-300 font-semibold rounded-xl text-sm">ยกเลิก</button>';
+    }
+}
+function gameNext() {
+    if (!gameJob) return;
+    gameJob.idx++;
+    if (gameJob.type === 'practice') { gameJob.phase = 'trace'; gameJob.trace = 0; gameJob.blank = 0; gameJob.blankMistakes = 0; }
+    gameJob.answered = false;
+    gameJob.charStates = [];
+    gameJob.writers = [];
+    if (gameJob.idx >= gameJob.words.length) { gameFinishRound(); return; }
+    gameSaveJob();
+    renderGameStage();
+}
+function gameFinishRound() {
+    const job = gameJob;
+    if (job.type === 'job') {
+        let bonus = 0;
+        if (job.cleanCount === job.total) { bonus = 5; game.coins += bonus; }
+        game.jobs++;
+        gameSave();
+        gameJob = null;
+        renderGame();
+        const st = document.getElementById('game-stage');
+        st.classList.remove('hidden');
+        st.innerHTML = '<div class="text-center py-6 space-y-3">'
+            + '<div class="text-4xl">🧾</div>'
+            + '<div class="font-bold text-emerald-600">ส่งงานสำเร็จ! ได้ ' + fmtNum(job.earned + bonus) + ' เหรียญ</div>'
+            + '<div class="text-sm text-slate-500">' + (job.cleanCount === job.total ? 'เขียนไร้ที่ติทุกคำ — โบนัส +5 เหรียญ' : 'มีบางคำเขียนผิด/แก้หลายครั้ง จึงได้เงินน้อยหรือไม่ได้เลย') + '</div>'
+            + '<button onclick="gameCloseStage()" class="px-4 py-2 bg-amber-500 text-slate-950 font-bold rounded-xl text-sm">กลับหมู่บ้าน</button></div>';
+        const weakN = Object.keys(game.weak).length;
+        if (weakN) {
+            const note = document.createElement('div');
+            note.className = 'text-xs text-rose-500';
+            note.innerText = 'มี ' + weakN + ' คำที่ต้องฝึกซ้ำ (จะถูกดึงมาฝึกในบทถัดไป)';
+            const wrap = st.firstElementChild;
+            if (wrap) wrap.appendChild(note);
+        }
+        return;
+    }
+    if (job.type === 'practice') {
+        game.lesson++;
+        game.taught = false;
+        gameSave();
+        gameJob = null;
+        renderGame();
+        const st = document.getElementById('game-stage');
+        st.classList.remove('hidden');
+        st.innerHTML = '<div class="text-center py-6 space-y-3">'
+            + '<div class="text-4xl">🎉</div>'
+            + '<div class="font-bold text-emerald-600">จบบทเรียนฝึกเขียน!</div>'
+            + '<div class="text-sm text-slate-500">ฝึกเขียนไม่ได้รับเงิน — ปลดล็อกงาน "รับจ้างเขียนคำ" แล้ว ไปหาเงินได้เลย</div>'
+            + '<button onclick="gameCloseStage()" class="px-4 py-2 bg-amber-500 text-slate-950 font-bold rounded-xl text-sm">กลับหมู่บ้าน</button></div>';
+        const weakN = Object.keys(game.weak).length;
+        if (weakN) {
+            const note = document.createElement('div');
+            note.className = 'text-xs text-rose-500';
+            note.innerText = 'มี ' + weakN + ' คำที่ยังต้องฝึกซ้ำ (จะถูกดึงมาฝึกในบทถัดไป)';
+            const wrap = st.firstElementChild;
+            if (wrap) wrap.appendChild(note);
+        }
+        return;
+    }
+    const passScore = Math.ceil(job.total * 0.7);
+    const tierBefore = game.tier;
+    const passed = job.score >= passScore;
+    if (passed) {
+        if (game.tier >= GAME_TIERS.length - 2) { game.tier = GAME_TIERS.length - 1; game.finished = true; }
+        else { game.tier++; }
+    }
+    game.registered = false;
+    gameSave();
+    gameJob = null;
+    gameClearSavedJob();
+    renderGame();
+    const st = document.getElementById('game-stage');
+    st.classList.remove('hidden');
+    if (passed) {
+        st.innerHTML = '<div class="text-center py-6 space-y-3">'
+            + '<div class="text-5xl">' + (game.finished ? '🏆' : '🎓') + '</div>'
+            + '<div class="font-bold text-emerald-600 text-lg">' + (game.finished ? 'ยินดีด้วย! คุณได้เป็นบัณฑิต!' : 'สอบผ่าน! เลื่อนขึ้นเป็น ' + gameTier().name) + '</div>'
+            + '<div class="text-sm text-slate-500">เขียนถูก ' + job.score + ' / ' + job.total + ' คำ</div>'
+            + '<button onclick="gameCloseStage()" class="px-4 py-2 bg-amber-500 text-slate-950 font-bold rounded-xl text-sm">กลับหมู่บ้าน</button></div>';
+    } else {
+        st.innerHTML = '<div class="text-center py-6 space-y-3">'
+            + '<div class="text-5xl">😞</div>'
+            + '<div class="font-bold text-rose-600">สอบไม่ผ่าน (ต้องเขียนถูก ' + passScore + ' / ' + job.total + ' คำ)</div>'
+            + '<div class="text-sm text-slate-500">เสียค่าสมัคร ' + fmtNum(gameTier().fee) + ' เหรียญแล้ว — ต้องกลับไปรับจ้างเขียนคำหาเงินใหม่</div>'
+            + '<div class="text-xs text-slate-400">คำที่ผิดถูกบันทึกไว้ จะถูกดึงมาฝึกในบทถัดไป</div>'
+            + '<button onclick="gameCloseStage()" class="px-4 py-2 bg-amber-500 text-slate-950 font-bold rounded-xl text-sm">กลับไปหาเงิน</button></div>';
+    }
+}
+function gameCloseStage() {
+    gameJob = null;
+    gameClearSavedJob();
+    document.getElementById('game-stage').classList.add('hidden');
+    renderGame();
+}
+function gamePayExam() {
+    if (gameJob || game.finished) return;
+    if (game.lesson < (GAME_STAGE_ENDS[game.tier] || 0)) return;
+    const fee = gameTier().fee;
+    if (game.registered || game.coins < fee) return;
+    game.coins -= fee;
+    game.registered = true;
+    gameSave();
+    renderGame();
+}
+function gameBuyClothes() {
+    if (gameJob || game.clothes || game.coins < GAME_CLOTHES_COST) return;
+    game.coins -= GAME_CLOTHES_COST;
+    game.clothes = true;
+    gameSave();
+    renderGame();
+}
+function gameBuyHouse() {
+    if (gameJob || game.house || game.coins < GAME_HOUSE_COST) return;
+    game.coins -= GAME_HOUSE_COST;
+    game.house = true;
+    gameSave();
+    renderGame();
+}
+function gameReset() {
+    if (!confirm('เริ่มเกมใหม่ทั้งหมด? เงินและความคืบหน้าจะหายไป')) return;
+    game = { coins: 0, tier: 0, clothes: false, house: false, registered: false, jobs: 0, words: 0, correct: 0, wrong: 0, finished: false, lesson: 0, taught: false, weak: {}, storySeen: [], repsMode: 'fast' };
+    gameJob = null;
+    gameClearSavedJob();
+    gameSave();
+    const st = document.getElementById('game-stage');
+    if (st) st.classList.add('hidden');
+    const modal = document.getElementById('game-story-modal');
+    if (modal) modal.classList.add('hidden');
+    gamePendingStory = null;
+    renderGame();
+}
+
+
+/* ---------- story: poor scholar's journey ---------- */
+const GAME_STORY = [
+    { at: 0, title: 'บ้านหลังคารั่ว', lines: [
+        { sp: '📜 ผู้เล่า', cn: '柳溪村很小，阿辰的家很穷。', py: 'Liǔxī cūn hěn xiǎo, Ā Chén de jiā hěn qióng.', th: 'หมู่บ้านหลิวซีเล็กมาก บ้านของอาเฉินจนมาก' },
+        { sp: '👩 แม่', cn: '阿辰，屋顶又漏雨了。', py: 'Ā Chén, wūdǐng yòu lòu yǔ le.', th: 'อาเฉิน หลังคารั่วอีกแล้ว' },
+        { sp: '🧑‍🌾 อาเฉิน', cn: '妈妈，我去学写字，挣钱修房子。', py: 'Māma, wǒ qù xué xiězì, zhèng qián xiū fángzi.', th: 'แม่ ผมจะไปเรียนเขียนหนังสือ หาเงินมาซ่อมบ้าน' },
+        { sp: '🧓 หลี่เหล่าซือ', cn: '想学字，先写好自己的名字。', py: 'Xiǎng xué zì, xiān xiě hǎo zìjǐ de míngzi.', th: 'อยากเรียนเขียน ก็เขียนชื่อตัวเองให้ดีก่อน' }
+    ]},
+    { at: 3, title: 'งานแรกของอาเฉิน', lines: [
+        { sp: '🧑 ชาวบ้าน', cn: '阿辰，帮我写一个“米”字，好吗？', py: 'Ā Chén, bāng wǒ xiě yí ge “mǐ” zì, hǎo ma?', th: 'อาเฉิน ช่วยเขียนคำว่า “ข้าวสาร” ให้หน่อยได้ไหม' },
+        { sp: '🧑‍🌾 อาเฉิน', cn: '好！我写得不好，请别生气。', py: 'Hǎo! Wǒ xiě de bù hǎo, qǐng bié shēngqì.', th: 'ได้ครับ ผมเขียนไม่เก่ง อย่าโกรธนะ' },
+        { sp: '🧓 หลี่เหล่าซือ', cn: '慢慢写，一笔一笔来。', py: 'Mànman xiě, yì bǐ yì bǐ lái.', th: 'เขียนช้า ๆ ทีละขีด' }
+    ]},
+    { at: 7, title: 'ชุดใหม่กับบ้านที่ยังรั่ว', lines: [
+        { sp: '👩 แม่', cn: '阿辰，你写的字真好看。', py: 'Ā Chén, nǐ xiě de zì zhēn hǎokàn.', th: 'อาเฉิน ตัวหนังสือที่ลูกเขียนสวยจริง ๆ' },
+        { sp: '🧑‍🌾 อาเฉิน', cn: '等我挣了钱，先买衣服，再修房子。', py: 'Děng wǒ zhèng le qián, xiān mǎi yīfu, zài xiū fángzi.', th: 'พอหาเงินได้ จะซื้อเสื้อผ้าก่อน แล้วซ่อมบ้าน' },
+        { sp: '🧓 หลี่เหล่าซือ', cn: '别忘了，读书是为了帮别人。', py: 'Bié wàng le, dúshū shì wèile bāng biérén.', th: 'อย่าลืมว่าการเรียนคือการช่วยเหลือผู้อื่น' }
+    ]},
+    { at: 15, title: 'วันสอบครั้งแรก', lines: [
+        { sp: '🧓 หลี่เหล่าซือ', cn: '明天考试，你怕吗？', py: 'Míngtiān kǎoshì, nǐ pà ma?', th: 'พรุ่งนี้สอบ กลัวไหม' },
+        { sp: '🧑‍🌾 อาเฉิน', cn: '有点怕，但我想试试。', py: 'Yǒudiǎn pà, dàn wǒ xiǎng shìshi.', th: 'กลัวนิดหน่อย แต่ผมอยากลอง' },
+        { sp: '🧓 หลี่เหล่าซือ', cn: '写清楚每一个字，就够了。', py: 'Xiě qīngchu měi yí ge zì, jiù gòu le.', th: 'เขียนทุกตัวให้ชัดก็พอแล้ว' }
+    ]},
+    { at: 31, rank: 0, title: 'สู่เมืองหลินอาน', lines: [
+        { sp: '📜 ผู้เล่า', cn: '阿辰考上了秀才，第一次来到临安城。', py: 'Ā Chén kǎo shàng le xiùcai, dì yī cì lái dào Lín’ān chéng.', th: 'อาเฉินสอบได้เป็น秀才 มาถึงเมืองหลินอานครั้งแรก' },
+        { sp: '🧑‍🌾 อาเฉิน', cn: '城里的字好多，我要更努力。', py: 'Chéng lǐ de zì hǎo duō, wǒ yào gèng nǔlì.', th: 'ในเมืองมีตัวอักษรเยอะมาก ผมต้องขยันขึ้น' },
+        { sp: '🧑 คนแปลกหน้า', cn: '小伙子，帮我写封信，我给你钱。', py: 'Xiǎohuǒzi, bāng wǒ xiě fēng xìn, wǒ gěi nǐ qián.', th: 'หนุ่มน้อย ช่วยเขียนจดหมายให้หน่อย ฉันให้เงิน' }
+    ]},
+    { at: 40, title: 'คู่แข่งชื่อจ้าวเหวิน', lines: [
+        { sp: '🧑‍🎓 จ้าวเหวิน', cn: '穷小子，你也想考举人？', py: 'Qióng xiǎozi, nǐ yě xiǎng kǎo jǔrén?', th: 'ไอ้จนเอ๊ย แกก็อยากสอบเป็น举人เหรอ' },
+        { sp: '🧑‍🌾 อาเฉิน', cn: '我写我的字，你考你的试。', py: 'Wǒ xiě wǒ de zì, nǐ kǎo nǐ de shì.', th: 'ฉันเขียนของฉัน แกสอบของแก' },
+        { sp: '🧓 หลี่เหล่าซือ', cn: '别生气，把字写好最重要。', py: 'Bié shēngqì, bǎ zì xiě hǎo zuì zhòngyào.', th: 'อย่าโกรธ เขียนตัวอักษรให้ดีคือสำคัญที่สุด' }
+    ]},
+    { at: 65, rank: 1, title: '举人กับความหวังของหมู่บ้าน', lines: [
+        { sp: '🧑‍🌾 อาเฉิน', cn: '老师，我考上了举人。', py: 'Lǎoshī, wǒ kǎo shàng le jǔrén.', th: 'อาจารย์ ผมสอบได้เป็น举人แล้ว' },
+        { sp: '🧓 หลี่เหล่าซือ', cn: '好，但前面的路更难。', py: 'Hǎo, dàn qiánmiàn de lù gèng nán.', th: 'ดี แต่ข้างหน้ายากกว่านี้' },
+        { sp: '🧑‍🌾 อาเฉิน', cn: '我不怕，我想让村里的人过得好。', py: 'Wǒ bú pà, wǒ xiǎng ràng cūn lǐ de rén guò de hǎo.', th: 'ผมไม่กลัว ผมอยากให้คนในหมู่บ้านอยู่ดีขึ้น' }
+    ]},
+    { at: 66, title: 'เข้าสำนักศึกษา', lines: [
+        { sp: '📜 ผู้เล่า', cn: '阿辰进入书院，认识了很多朋友。', py: 'Ā Chén jìnrù shūyuàn, rènshi le hěn duō péngyou.', th: 'อาเฉินเข้าสำนักศึกษา รู้จักเพื่อนมากมาย' },
+        { sp: '👦 เพื่อน', cn: '我们一起读书吧。', py: 'Wǒmen yìqǐ dúshū ba.', th: 'เราอ่านหนังสือด้วยกันเถอะ' },
+        { sp: '🧑‍🌾 อาเฉิน', cn: '好，互相帮助。', py: 'Hǎo, hùxiāng bāngzhù.', th: 'ดี ช่วยเหลือกัน' }
+    ]},
+    { at: 100, title: 'น้ำท่วมใหญ่', lines: [
+        { sp: '🧑 ชาวบ้าน', cn: '水灾了，很多人没有家了。', py: 'Shuǐzāi le, hěn duō rén méiyǒu jiā le.', th: 'น้ำท่วมแล้ว หลายคนไม่มีบ้าน' },
+        { sp: '🧑‍🌾 อาเฉิน', cn: '我把钱拿出来，帮大家修房子。', py: 'Wǒ bǎ qián ná chūlái, bāng dàjiā xiū fángzi.', th: 'ผมจะเอาเงินออกมาช่วยทุกคนซ่อมบ้าน' },
+        { sp: '👦 เพื่อน', cn: '你真是个好人。', py: 'Nǐ zhēn shì ge hǎorén.', th: 'แกเป็นคนดีจริง ๆ' }
+    ]},
+    { at: 130, rank: 2, title: 'สอบ进士', lines: [
+        { sp: '👨‍⚖️ ผู้คุมสอบ', cn: '你的文章写得很好。', py: 'Nǐ de wénzhāng xiě de hěn hǎo.', th: 'บทความของเจ้าเขียนได้ดีมาก' },
+        { sp: '🧑‍🌾 อาเฉิน', cn: '谢谢大人。', py: 'Xièxie dàrén.', th: 'ขอบคุณท่าน' },
+        { sp: '📜 ผู้เล่า', cn: '阿辰考上了进士，要去京城了。', py: 'Ā Chén kǎo shàng le jìnshì, yào qù jīngchéng le.', th: 'อาเฉินสอบได้进士 ต้องไปเมืองหลวง' }
+    ]},
+    { at: 131, title: 'ก่อนออกเดินทาง', lines: [
+        { sp: '🧑‍🌾 อาเฉิน', cn: '京城真大，我要小心。', py: 'Jīngchéng zhēn dà, wǒ yào xiǎoxīn.', th: 'เมืองหลวงใหญ่จริง ผมต้องระวัง' },
+        { sp: '🧓 หลี่เหล่าซือ', cn: '记住，写字先做人。', py: 'Jì zhù, xiě zì xiān zuò rén.', th: 'จำไว้ เขียนหนังสือต้องเป็นคนดีก่อน' },
+        { sp: '🧑‍🌾 อาเฉิน', cn: '我会记住老师的话。', py: 'Wǒ huì jì zhù lǎoshī de huà.', th: 'ผมจะจำคำอาจารย์ไว้' }
+    ]},
+    { at: 210, title: 'คำถามจากฮ่องเต้', lines: [
+        { sp: '👑 ฮ่องเต้', cn: '你为什么想当官？', py: 'Nǐ wèishénme xiǎng dāng guān?', th: 'เจ้าอยากเป็นขุนนางเพราะอะไร' },
+        { sp: '🧑‍🌾 อาเฉิน', cn: '我想帮穷人，让每个孩子都能读书。', py: 'Wǒ xiǎng bāng qióngrén, ràng měi ge háizi dōu néng dúshū.', th: 'ผมอยากช่วยคนจน ให้เด็กทุกคนได้เรียนหนังสือ' },
+        { sp: '👑 ฮ่องเต้', cn: '好，你写一篇来看看。', py: 'Hǎo, nǐ xiě yì piān lái kànkan.', th: 'ดี เขียนมาหนึ่งบทให้ดู' }
+    ]},
+    { at: 250, rank: 3, final: true, title: 'กลับสู่หมู่บ้านหลิวซี', lines: [
+        { sp: '📜 ผู้เล่า', cn: '阿辰成了状元，回到柳溪村。', py: 'Ā Chén chéng le zhuàngyuan, huí dào Liǔxī cūn.', th: 'อาเฉินได้เป็นบัณฑิต กลับหมู่บ้านหลิวซี' },
+        { sp: '🧑‍🌾 อาเฉิน', cn: '我建一所学校，让孩子们免费读书。', py: 'Wǒ jiàn yì suǒ xuéxiào, ràng háizimen miǎnfèi dúshū.', th: 'ผมจะสร้างโรงเรียน ให้เด็ก ๆ เรียนฟรี' },
+        { sp: '👩 แม่', cn: '阿辰，你做到了。', py: 'Ā Chén, nǐ zuò dào le.', th: 'อาเฉิน ลูกทำได้แล้ว' }
+    ]}
+];
+if (game.storySeen) {
+    game.storySeen = game.storySeen.filter(at => {
+        const b = GAME_STORY.find(x => x.at === at);
+        if (!b || b.rank === undefined) return true;
+        return game.finished || game.tier > b.rank;
+    });
+}
+let gamePendingStory = null;
+function gameArcNameFor(lesson) {
+    if (lesson < GAME_STAGE_ENDS[0]) return 'บทที่ 1 · บ้านหลังคารั่ว (HSK 1)';
+    if (lesson < GAME_STAGE_ENDS[1]) return 'บทที่ 2 · เมืองหลินอาน (HSK 2)';
+    if (lesson < GAME_STAGE_ENDS[2]) return 'บทที่ 3 · สำนักศึกษา (HSK 3)';
+    return 'บทที่ 4 · สู่เมืองหลวง (HSK 4)';
+}
+function gameArcName() { return gameArcNameFor(game.lesson); }
+function maybeShowStory() {
+    if (currentTab !== 'game' || gameJob) return;
+    const modal = document.getElementById('game-story-modal');
+    if (!modal || !modal.classList.contains('hidden')) return;
+    let beat = GAME_STORY.find(b => b.rank === undefined && b.at === game.lesson && game.storySeen.indexOf(b.at) === -1);
+    if (!beat) {
+        const rankCap = game.finished ? 3 : game.tier - 1;
+        const rankBeats = GAME_STORY.filter(b => b.rank !== undefined && b.rank <= rankCap && game.storySeen.indexOf(b.at) === -1);
+        rankBeats.sort((a, b) => b.rank - a.rank);
+        beat = rankBeats[0];
+    }
+    if (beat) gameShowStory(beat);
+}
+function gameShowStory(beat) {
+    gamePendingStory = beat;
+    setText('game-story-arc', gameArcNameFor(beat.at));
+    setText('game-story-title', beat.title);
+    document.getElementById('game-story-lines').innerHTML = beat.lines.map(l =>
+        '<div class="flex items-start gap-3">'
+        + '<div class="text-2xl">' + (l.sp.split(' ')[0] || '💬') + '</div>'
+        + '<div class="flex-1 min-w-0">'
+        + '<div class="text-xs font-bold text-amber-700">' + l.sp + '</div>'
+        + '<div class="chinese-font text-lg text-slate-800 leading-snug">' + l.cn + '</div>'
+        + '<div class="text-xs text-amber-600">' + l.py + '</div>'
+        + '<div class="text-sm text-slate-600">' + l.th + '</div>'
+        + '</div></div>'
+    ).join('');
+    const modal = document.getElementById('game-story-modal');
+    modal.classList.remove('hidden');
+    const card = modal.firstElementChild;
+    if (card) card.scrollTop = 0;
+}
+function gameCloseStory() {
+    const modal = document.getElementById('game-story-modal');
+    if (modal) modal.classList.add('hidden');
+    const beat = gamePendingStory;
+    gamePendingStory = null;
+    if (beat) {
+        if (game.storySeen.indexOf(beat.at) === -1) game.storySeen.push(beat.at);
+        if (beat.at > 0) game.coins += 3;
+        gameSave();
+    }
+    renderGame();
+}
+function gameShowStoryLog() {
+    const modal = document.getElementById('game-story-modal');
+    if (!modal) return;
+    gamePendingStory = null;
+    setText('game-story-arc', 'บันทึกการเดินทาง');
+    setText('game-story-title', 'เนื้อเรื่องที่ผ่านมา');
+    const seen = game.storySeen || [];
+    const beats = GAME_STORY.filter(b => seen.indexOf(b.at) > -1);
+    document.getElementById('game-story-lines').innerHTML = beats.length
+        ? beats.map(b => '<div class="border-l-4 border-amber-300 pl-3"><div class="text-[11px] text-slate-400">' + gameArcNameFor(b.at) + '</div><div class="font-bold text-slate-800">' + b.title + '</div><div class="text-xs text-slate-500">' + b.lines.length + ' บทสนทนา</div></div>').join('')
+        : '<div class="text-sm text-slate-500">ยังไม่มีเนื้อเรื่อง — เริ่มเรียนบทแรกก่อน</div>';
+    modal.classList.remove('hidden');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    if (gameRestoreJob()) {
+        if (gameJob.type === 'teach') renderTeachStage();
+        else renderGameStage();
+    }
+});
+
 /* ---------- init ---------- */
 window.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[id$="-visual-toggle"], [id$="-pinyin-toggle"]').forEach(b => { b.dataset.on = '0'; });
     applyDeviceLayout();
+    applyTheme();
+    const tabJump = document.getElementById('tab-jump');
+    if (tabJump) tabJump.value = currentTab;
     syncUILanguage();
     restartQuiz();
     restartFullQuiz();
